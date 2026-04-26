@@ -236,8 +236,8 @@ body {
         <p>Athens Festival, Epidavros performances, Kallimarmaro (Vissi), Likavittos theatre, Megaro Mousikis, Amerikaniki Presvia — ticketed events rather than standing venues.</p>
       </div>
       <div class="flagged-item">
-        <h4>Unresolved / too vague</h4>
-        <p>hippy3, deos, psugua, lira, banana kantina mavili, towers, meli marousi, bango, ciele, flaud, ex machina, stepa, agio varnava, hidden, white house — could not be matched to a confirmed venue.</p>
+        <h4>Unresolved</h4>
+        <p>psugua, bango, flaud, white house, banana kantina mavili — could not be matched to a confirmed Athens venue.</p>
       </div>
     </div>
   </div>
@@ -249,6 +249,11 @@ var VENUES = [
   {name:"Chelsea Hotel",area:"Pagkrati",type:"bar",vibe:"Neighbourhood pub",rating:4.3,note:"Open 24h"},
   {name:"Rolling Bar",area:"Pagkrati",type:"bar",vibe:"Craft cocktails",rating:4.7,note:""},
   {name:"Berlin by 5 Drunk Men",area:"Pagkrati",type:"bar",vibe:"Rock pub · self-pour taps",rating:4.7,note:""},
+  {name:"Varnava Cafe",area:"Pagkrati",type:"bar",vibe:"All-day cafe · local square",rating:4.5,note:"Plateia Varnava"},
+  {name:"Faos (Plateia Varnava)",area:"Pagkrati",type:"bar",vibe:"Wine bar · cocktails",rating:4.9,note:"Plateia Varnava"},
+  {name:"Banana",area:"Pagkrati",type:"club",vibe:"Late-night club · till 5am",rating:3.6,note:"Mixed reviews"},
+  {name:"Mavro Provato",area:"Pagkrati",type:"restaurant",vibe:"Greek taverna · local gem",rating:4.6,note:"Book ahead"},
+  {name:"Ex Machina",area:"Pagkrati",type:"restaurant",vibe:"Modern Greek fusion",rating:4.5,note:"Closed Sun"},
   {name:"Luma",area:"Pagkrati",type:"restaurant",vibe:"Italian / Neapolitan pizza",rating:4.6,note:""},
   {name:"Drupes Spritzeria",area:"Koukaki",type:"bar",vibe:"Spritz · natural wine",rating:4.6,note:""},
   {name:"Sam's Burger",area:"Koukaki",type:"restaurant",vibe:"Classic American burgers",rating:4.6,note:"Closed Mon"},
@@ -265,14 +270,18 @@ var VENUES = [
   {name:"A4 Athens",area:"City Centre",type:"bar",vibe:"Rooftop · Acropolis view",rating:4.8,note:""},
   {name:"Ghost Town Karaoke",area:"City Centre",type:"bar",vibe:"Karaoke bar",rating:4.4,note:"Thu-Sat only"},
   {name:"Athens Utopia (Ermou 46)",area:"City Centre",type:"bar",vibe:"Hotel rooftop bar",rating:4.4,note:""},
-  {name:"Atlantikos",area:"City Centre",type:"restaurant",vibe:"Seafood taverna · very affordable",rating:4.5,note:""},
+  {name:"Lyra",area:"Plaka",type:"restaurant",vibe:"Greek cuisine · live music at night",rating:4.6,note:""},
   {name:"Milos",area:"City Centre",type:"restaurant",vibe:"Upscale seafood",rating:4.6,note:"Michelin"},
   {name:"Birdman",area:"City Centre",type:"restaurant",vibe:"Japanese yakitori",rating:4.4,note:""},
   {name:"Ekiben Kitchen",area:"City Centre",type:"restaurant",vibe:"Japanese · smash burgers",rating:4.5,note:"Book required"},
   {name:"Manari Taverna",area:"City Centre",type:"restaurant",vibe:"Greek taverna",rating:4.4,note:""},
   {name:"Taratsa Athens Rooftop",area:"City Centre",type:"restaurant",vibe:"Rooftop · Acropolis view",rating:4.4,note:""},
+  {name:"Ciel Athens",area:"City Centre",type:"restaurant",vibe:"Rooftop · Acropolis view · all-day",rating:4.4,note:""},
+  {name:"Lukumades",area:"City Centre",type:"coffee",vibe:"Famous loukoumades · dessert",rating:4.6,note:"Near Monastiraki"},
+  {name:"Rumble in the Jungle",area:"City Centre",type:"bar",vibe:"Hidden cocktail bar · creative drinks",rating:4.8,note:"Behind another bar"},
   {name:"Disco Bala",area:"City Centre",type:"club",vibe:"Retro disco",rating:4.2,note:"Fri-Sat only"},
   {name:"Hasan",area:"Exarchia",type:"bar",vibe:"Student bar · very cheap",rating:4.4,note:""},
+  {name:"Stepa",area:"Exarchia",type:"bar",vibe:"All-day bar · food · whiskey",rating:4.6,note:""},
   {name:"Mavros Gatos",area:"Exarchia",type:"bar",vibe:"All-day bar · soul music",rating:4.6,note:""},
   {name:"Hygge Athens",area:"Exarchia",type:"coffee",vibe:"Scandinavian bakery",rating:4.3,note:"Closed Mon"},
   {name:"Jazz in Jazz",area:"Kolonaki",type:"bar",vibe:"Jazz bar · classic cocktails",rating:4.8,note:""},
@@ -289,6 +298,8 @@ var VENUES = [
   {name:"Ndiva",area:"Kolonaki",type:"restaurant",vibe:"Modern European",rating:4.1,note:"Book required"},
   {name:"Zelus",area:"Kolonaki",type:"club",vibe:"Techno · nightclub",rating:3.6,note:"Thu-Sat"},
   {name:"Balthazar",area:"Ambelokipi",type:"restaurant",vibe:"Mediterranean · garden · cocktails",rating:4.2,note:"Thu themed nights"},
+  {name:"Novak Athens (Towers)",area:"Ambelokipi",type:"restaurant",vibe:"Upscale · open kitchen",rating:4.6,note:"Closed Mon & Sun"},
+  {name:"Deos",area:"Ambelokipi",type:"bar",vibe:"Rooftop bar · 24th floor views",rating:4.2,note:"Walk-ins for drinks only"},
   {name:"Jackaroo",area:"Neapoli",type:"restaurant",vibe:"Fried chicken · burgers",rating:4.4,note:"Closed Mon"},
   {name:"Sxolarxio",area:"Zografou",type:"bar",vibe:"Student taverna · live music",rating:4.0,note:""},
   {name:"White Monkey",area:"Chalandri",type:"bar",vibe:"Cocktails · rock vibes",rating:4.4,note:""},
@@ -315,13 +326,14 @@ var VENUES = [
   {name:"Iordanis Penteli",area:"Outside Athens",type:"restaurant",vibe:"Taverna · northern suburbs",rating:null,note:""},
   {name:"Manari (north suburbs)",area:"Outside Athens",type:"restaurant",vibe:"Traditional taverna",rating:null,note:"Voria proastia"},
   {name:"Paradosiakon",area:"Outside Athens",type:"restaurant",vibe:"Traditional taverna",rating:null,note:"Kavouri area"},
-  {name:"Sirtaki",area:"Outside Athens",type:"restaurant",vibe:"Greek traditional",rating:null,note:""}
+  {name:"Sirtaki",area:"Outside Athens",type:"restaurant",vibe:"Greek traditional",rating:null,note:""},
+  {name:"Meli & Karidi",area:"Marousi",type:"coffee",vibe:"Desserts · loukoumades · coffee",rating:4.1,note:""}
 ];
 
 var AREA_ORDER = [
-  "Pagkrati","Koukaki","Koukaki / Thissio","City Centre","Exarchia",
+  "Pagkrati","Koukaki","Koukaki / Thissio","City Centre","Plaka","Exarchia",
   "Kolonaki","Ambelokipi","Neapoli","Zografou",
-  "Chalandri","Kifisia","Glifada","Elliniko",
+  "Chalandri","Kifisia","Glifada","Elliniko","Marousi",
   "Alimos Riviera","Vouliagmeni","Piraeus","Likavittos",
   "Culture","Outside Athens"
 ];
