@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Athens — The List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F4EE;
+  --ink: #1A1714;
+  --warm-mid: #9B8468;
+  --warm-light: #D4C5A9;
+  --accent: #C9412A;
+  --accent-soft: #F5E5E1;
+  --gold: #B8933A;
+  --gold-soft: #F7EFDA;
+  --teal: #2A6B6A;
+  --teal-soft: #D6EAEA;
+  --purple: #5C4A7A;
+  --purple-soft: #ECE8F4;
+  --blue: #2B5FA6;
+  --blue-soft: #E0EAF9;
+  --brown: #7A6A55;
+  --brown-soft: #EDE8E0;
+  --border: rgba(26,23,20,0.1);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: var(--ink);
+  color: var(--cream);
+  padding: calc(20px + var(--safe-top)) 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-ring1 {
+  position: absolute; top: -50px; right: -50px;
+  width: 200px; height: 200px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.07); pointer-events: none;
+}
+.hero-ring2 {
+  position: absolute; bottom: -60px; left: 10%;
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04); pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--warm-light); margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 46px; line-height: 0.95; margin-bottom: 8px; position: relative; z-index: 1;
+}
+.hero h1 em { font-style: italic; color: var(--warm-light); }
+.hero-sub {
+  font-size: 13px; color: rgba(247,244,238,0.45);
+  font-weight: 300; letter-spacing: 0.04em; margin-bottom: 22px;
+}
+.search-wrap { position: relative; margin-bottom: 14px; }
+.search-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  opacity: 0.4; pointer-events: none; width: 15px; height: 15px;
+}
+#search {
+  width: 100%; background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.16); color: #fff;
+  font-family: 'DM Sans', sans-serif; font-size: 15px;
+  padding: 11px 14px 11px 38px; border-radius: 12px;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+#search::placeholder { color: rgba(255,255,255,0.3); }
+#search:focus { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.13); }
+.filters-scroll {
+  display: flex; gap: 7px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+}
+.filters-scroll::-webkit-scrollbar { display: none; }
+.pill {
+  flex-shrink: 0; font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 500; padding: 8px 16px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18); background: transparent;
+  color: rgba(255,255,255,0.5); cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap; -webkit-appearance: none; appearance: none; user-select: none;
+}
+.pill:active { opacity: 0.75; }
+.pill.active { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.stats-row {
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 12px 20px; display: flex; gap: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.stats-row::-webkit-scrollbar { display: none; }
+.stat-item {
+  flex-shrink: 0; display: flex; align-items: baseline; gap: 5px;
+  padding-right: 18px; margin-right: 18px; border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+.stat-n { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); white-space: nowrap; }
+.stat-l { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.09em; color: var(--warm-mid); white-space: nowrap; }
+.legend {
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 10px 20px; display: flex; gap: 12px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; align-items: center;
+}
+.legend::-webkit-scrollbar { display: none; }
+.legend-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warm-mid); flex-shrink: 0; font-weight: 500; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); flex-shrink: 0; white-space: nowrap; }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+#result-bar { padding: 8px 16px; font-size: 12px; color: var(--warm-mid); background: var(--cream); min-height: 28px; }
+#main-content { padding: 20px 16px 8px; }
+.neighbourhood { margin-bottom: 32px; }
+.neighbourhood.empty { display: none; }
+.hood-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.hood-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); }
+.hood-count { font-size: 11px; color: var(--warm-mid); font-weight: 400; }
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: #fff; border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px 14px 20px; position: relative; overflow: hidden;
+  transition: transform 0.1s;
+}
+.card:active { transform: scale(0.985); }
+.card.hidden { display: none; }
+.card-accent {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; border-radius: 14px 0 0 14px;
+}
+.accent-bar { background: var(--accent); }
+.accent-restaurant { background: var(--gold); }
+.accent-club { background: var(--purple); }
+.accent-coffee { background: var(--teal); }
+.accent-beach { background: var(--blue); }
+.accent-culture { background: var(--brown); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.card-name { font-family: 'DM Serif Display', serif; font-size: 17px; line-height: 1.2; color: var(--ink); flex: 1; }
+.type-badge {
+  font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+}
+.badge-bar { background: var(--accent-soft); color: var(--accent); }
+.badge-restaurant { background: var(--gold-soft); color: #8A6A20; }
+.badge-club { background: var(--purple-soft); color: var(--purple); }
+.badge-coffee { background: var(--teal-soft); color: var(--teal); }
+.badge-beach { background: var(--blue-soft); color: var(--blue); }
+.badge-culture { background: var(--brown-soft); color: var(--brown); }
+.card-vibe { font-size: 13px; color: var(--warm-mid); font-weight: 300; margin-bottom: 8px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-area { font-size: 11px; color: rgba(26,23,20,0.35); }
+.card-rating { display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--ink); }
+.star-svg { width: 11px; height: 11px; }
+.card-note { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+#empty-state { display: none; text-align: center; padding: 60px 20px; color: var(--warm-mid); font-size: 15px; }
+.flagged-wrap { padding: 0 16px calc(32px + var(--safe-bottom)); }
+.flagged-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.flagged-title { font-family: 'DM Serif Display', serif; font-size: 18px; margin-bottom: 16px; color: var(--ink); }
+.flagged-grid { display: flex; flex-direction: column; gap: 14px; }
+.flagged-item h4 { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warm-mid); margin-bottom: 5px; }
+.flagged-item p { font-size: 13px; color: rgba(26,23,20,0.5); line-height: 1.65; font-weight: 300; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-ring1"></div>
+  <div class="hero-ring2"></div>
+  <div class="hero-eyebrow">Your personal guide</div>
+  <h1>Athens<br><em>The List</em></h1>
+  <div class="hero-sub">Bars · Restaurants · Clubs · Culture · Beaches</div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="6.5" cy="6.5" r="5" stroke="white" stroke-width="1.4"/>
+      <line x1="10.5" y1="10.5" x2="14.5" y2="14.5" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <input type="search" id="search" placeholder="Search name, area, vibe..." autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div class="filters-scroll" id="filters">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="bar">Bars</button>
+    <button class="pill" data-filter="restaurant">Restaurants</button>
+    <button class="pill" data-filter="club">Clubs</button>
+    <button class="pill" data-filter="coffee">Coffee</button>
+    <button class="pill" data-filter="beach">Beach</button>
+    <button class="pill" data-filter="culture">Culture</button>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-item"><span class="stat-n" id="total-count">70</span><span class="stat-l">Venues</span></div>
+  <div class="stat-item"><span class="stat-n" id="area-count">17</span><span class="stat-l">Areas</span></div>
+  <div class="stat-item"><span class="stat-n" id="top-name" style="font-size:14px;">Jazz in Jazz</span><span class="stat-l">Top rated</span></div>
+</div>
+
+<div class="legend">
+  <span class="legend-lbl">Type</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Bar</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Restaurant</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>Club</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Coffee</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Beach</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--brown)"></span>Culture</span>
+</div>
+
+<div id="result-bar"></div>
+<div id="main-content"></div>
+<div id="empty-state">No venues match your search.</div>
+
+<div class="flagged-wrap">
+  <div class="flagged-box">
+    <div class="flagged-title">Items flagged from your list</div>
+    <div class="flagged-grid">
+      <div class="flagged-item">
+        <h4>Admin / bureaucratic</h4>
+        <p>AMKA, AFM, EFKA registration, logisti ekfosi, veveosi afm, veveosi proslepsis, apodiktiko katikias, fototipia diavatiriou, send to Ata — personal to-do tasks, not venues.</p>
+      </div>
+      <div class="flagged-item">
+        <h4>Recurring schedules</h4>
+        <p>Metro Paraskevi Savvato 2 ksimeromata, Kathimerines 12, My Fitness / Well Pal — routines and apps, not places.</p>
+      </div>
+      <div class="flagged-item">
+        <h4>Events / seasonal</h4>
+        <p>Athens Festival, Epidavros performances, Kallimarmaro (Vissi), Likavittos theatre, Megaro Mousikis, Amerikaniki Presvia — ticketed events rather than standing venues.</p>
+      </div>
+      <div class="flagged-item">
+        <h4>Unresolved / too vague</h4>
+        <p>hippy3, deos, psugua, lira, banana kantina mavili, towers, meli marousi, bango, ciele, flaud, ex machina, stepa, agio varnava, hidden, white house — could not be matched to a confirmed venue.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var VENUES = [
+  {name:"Agave",area:"Pagkrati",type:"bar",vibe:"All-day cafe-bar",rating:4.1,note:""},
+  {name:"Chelsea Hotel",area:"Pagkrati",type:"bar",vibe:"Neighbourhood pub",rating:4.3,note:"Open 24h"},
+  {name:"Rolling Bar",area:"Pagkrati",type:"bar",vibe:"Craft cocktails",rating:4.7,note:""},
+  {name:"Berlin by 5 Drunk Men",area:"Pagkrati",type:"bar",vibe:"Rock pub · self-pour taps",rating:4.7,note:""},
+  {name:"Luma",area:"Pagkrati",type:"restaurant",vibe:"Italian / Neapolitan pizza",rating:4.6,note:""},
+  {name:"Drupes Spritzeria",area:"Koukaki",type:"bar",vibe:"Spritz · natural wine",rating:4.6,note:""},
+  {name:"Sam's Burger",area:"Koukaki",type:"restaurant",vibe:"Classic American burgers",rating:4.6,note:"Closed Mon"},
+  {name:"Epi tis Deksamenis",area:"Koukaki / Thissio",type:"bar",vibe:"Cocktails · late-night dancing",rating:4.6,note:""},
+  {name:"The Clumsies",area:"City Centre",type:"bar",vibe:"World-class cocktails",rating:4.5,note:"#47 World's Best Bars"},
+  {name:"Juan Rodriguez",area:"City Centre",type:"bar",vibe:"Cocktails · house music",rating:4.5,note:""},
+  {name:"Glug Glug",area:"City Centre",type:"bar",vibe:"Wine bar · all-day",rating:4.5,note:""},
+  {name:"Kinki Fish",area:"City Centre",type:"bar",vibe:"Plants · cocktails",rating:4.5,note:"Thu-Sun only"},
+  {name:"Draxmi (Vraxmi)",area:"City Centre",type:"bar",vibe:"All-day bar · DJ",rating:4.3,note:""},
+  {name:"Drunk Sinatra",area:"City Centre",type:"bar",vibe:"Signature cocktails",rating:4.3,note:""},
+  {name:"360 Cocktail Bar",area:"City Centre",type:"bar",vibe:"Rooftop · Acropolis view",rating:4.3,note:"Book ahead"},
+  {name:"Wine is Fine",area:"City Centre",type:"bar",vibe:"Natural wine",rating:4.2,note:""},
+  {name:"Bless Me Father",area:"City Centre",type:"bar",vibe:"Cocktails · late night",rating:4.1,note:""},
+  {name:"A4 Athens",area:"City Centre",type:"bar",vibe:"Rooftop · Acropolis view",rating:4.8,note:""},
+  {name:"Ghost Town Karaoke",area:"City Centre",type:"bar",vibe:"Karaoke bar",rating:4.4,note:"Thu-Sat only"},
+  {name:"Athens Utopia (Ermou 46)",area:"City Centre",type:"bar",vibe:"Hotel rooftop bar",rating:4.4,note:""},
+  {name:"Atlantikos",area:"City Centre",type:"restaurant",vibe:"Seafood taverna · very affordable",rating:4.5,note:""},
+  {name:"Milos",area:"City Centre",type:"restaurant",vibe:"Upscale seafood",rating:4.6,note:"Michelin"},
+  {name:"Birdman",area:"City Centre",type:"restaurant",vibe:"Japanese yakitori",rating:4.4,note:""},
+  {name:"Ekiben Kitchen",area:"City Centre",type:"restaurant",vibe:"Japanese · smash burgers",rating:4.5,note:"Book required"},
+  {name:"Manari Taverna",area:"City Centre",type:"restaurant",vibe:"Greek taverna",rating:4.4,note:""},
+  {name:"Taratsa Athens Rooftop",area:"City Centre",type:"restaurant",vibe:"Rooftop · Acropolis view",rating:4.4,note:""},
+  {name:"Disco Bala",area:"City Centre",type:"club",vibe:"Retro disco",rating:4.2,note:"Fri-Sat only"},
+  {name:"Hasan",area:"Exarchia",type:"bar",vibe:"Student bar · very cheap",rating:4.4,note:""},
+  {name:"Mavros Gatos",area:"Exarchia",type:"bar",vibe:"All-day bar · soul music",rating:4.6,note:""},
+  {name:"Hygge Athens",area:"Exarchia",type:"coffee",vibe:"Scandinavian bakery",rating:4.3,note:"Closed Mon"},
+  {name:"Jazz in Jazz",area:"Kolonaki",type:"bar",vibe:"Jazz bar · classic cocktails",rating:4.8,note:""},
+  {name:"Minnie the Moocher",area:"Kolonaki",type:"bar",vibe:"All-day bar / food",rating:4.4,note:""},
+  {name:"Poco a Poco",area:"Kolonaki",type:"bar",vibe:"Cafe-bar",rating:4.5,note:""},
+  {name:"Broncho",area:"Kolonaki",type:"bar",vibe:"Rock / alternative",rating:4.4,note:""},
+  {name:"Samba Coffee Roasters",area:"Kolonaki",type:"coffee",vibe:"Specialty coffee",rating:4.8,note:""},
+  {name:"Oikeio",area:"Kolonaki",type:"restaurant",vibe:"Greek home cooking",rating:4.4,note:"Michelin-listed"},
+  {name:"Brunello",area:"Kolonaki",type:"restaurant",vibe:"Italian",rating:4.3,note:""},
+  {name:"Drakoulis Dry & Raw",area:"Kolonaki",type:"restaurant",vibe:"Steakhouse · late party",rating:4.1,note:"Closed Mon"},
+  {name:"Barbounaki",area:"Kolonaki",type:"restaurant",vibe:"Seafood",rating:4.3,note:""},
+  {name:"Zurbaran",area:"Kolonaki",type:"restaurant",vibe:"Brunch · upscale",rating:4.3,note:""},
+  {name:"Malconi's",area:"Kolonaki",type:"restaurant",vibe:"Italian · cafe",rating:4.2,note:""},
+  {name:"Ndiva",area:"Kolonaki",type:"restaurant",vibe:"Modern European",rating:4.1,note:"Book required"},
+  {name:"Zelus",area:"Kolonaki",type:"club",vibe:"Techno · nightclub",rating:3.6,note:"Thu-Sat"},
+  {name:"Balthazar",area:"Ambelokipi",type:"restaurant",vibe:"Mediterranean · garden · cocktails",rating:4.2,note:"Thu themed nights"},
+  {name:"Jackaroo",area:"Neapoli",type:"restaurant",vibe:"Fried chicken · burgers",rating:4.4,note:"Closed Mon"},
+  {name:"Sxolarxio",area:"Zografou",type:"bar",vibe:"Student taverna · live music",rating:4.0,note:""},
+  {name:"White Monkey",area:"Chalandri",type:"bar",vibe:"Cocktails · rock vibes",rating:4.4,note:""},
+  {name:"The Ploughman Pub",area:"Kifisia",type:"bar",vibe:"Irish-style pub",rating:4.6,note:""},
+  {name:"Hookaki",area:"Glifada",type:"bar",vibe:"Hookah / shisha bar",rating:4.1,note:""},
+  {name:"Romeo Club",area:"Elliniko",type:"club",vibe:"Weekend nightclub",rating:3.4,note:"Mixed reviews"},
+  {name:"Akanthus",area:"Alimos Riviera",type:"beach",vibe:"Beach club · summer",rating:4.0,note:"Thu-Sun"},
+  {name:"Bolivar",area:"Alimos Riviera",type:"beach",vibe:"Summer beach club",rating:null,note:"Next to Akanthus"},
+  {name:"Astir Beach",area:"Vouliagmeni",type:"beach",vibe:"Luxury beach club",rating:4.3,note:"Pricey"},
+  {name:"Krabo",area:"Vouliagmeni",type:"beach",vibe:"Beach restaurant",rating:4.2,note:""},
+  {name:"Matsuhisa (Nobu Greece)",area:"Vouliagmeni",type:"restaurant",vibe:"Japanese · luxury · sea view",rating:4.2,note:"Four Seasons"},
+  {name:"Varoulko Seaside",area:"Piraeus",type:"restaurant",vibe:"Michelin seafood",rating:4.6,note:""},
+  {name:"Istioploikos",area:"Piraeus",type:"restaurant",vibe:"Floating restaurant",rating:4.4,note:""},
+  {name:"Prasini Tenta",area:"Likavittos",type:"restaurant",vibe:"Cafe · panoramic view",rating:4.5,note:""},
+  {name:"National Gallery",area:"Culture",type:"culture",vibe:"Art museum",rating:null,note:""},
+  {name:"War Museum",area:"Culture",type:"culture",vibe:"Museum",rating:null,note:""},
+  {name:"Museum of Ancient Technology",area:"Culture",type:"culture",vibe:"Kotsanas museum",rating:null,note:""},
+  {name:"EMST",area:"Culture",type:"culture",vibe:"Contemporary art",rating:null,note:""},
+  {name:"Pallas Theatre",area:"Culture",type:"culture",vibe:"Theatre",rating:null,note:""},
+  {name:"Ethniko Theatro",area:"Culture",type:"culture",vibe:"Theatre",rating:null,note:""},
+  {name:"Egli Zappeio",area:"Culture",type:"culture",vibe:"Outdoor cinema · events",rating:null,note:""},
+  {name:"Zonars",area:"Culture",type:"culture",vibe:"Historic Athenian cafe",rating:null,note:""},
+  {name:"Archaeologiko Mouseio",area:"Culture",type:"culture",vibe:"National museum",rating:null,note:""},
+  {name:"Iordanis Penteli",area:"Outside Athens",type:"restaurant",vibe:"Taverna · northern suburbs",rating:null,note:""},
+  {name:"Manari (north suburbs)",area:"Outside Athens",type:"restaurant",vibe:"Traditional taverna",rating:null,note:"Voria proastia"},
+  {name:"Paradosiakon",area:"Outside Athens",type:"restaurant",vibe:"Traditional taverna",rating:null,note:"Kavouri area"},
+  {name:"Sirtaki",area:"Outside Athens",type:"restaurant",vibe:"Greek traditional",rating:null,note:""}
+];
+
+var AREA_ORDER = [
+  "Pagkrati","Koukaki","Koukaki / Thissio","City Centre","Exarchia",
+  "Kolonaki","Ambelokipi","Neapoli","Zografou",
+  "Chalandri","Kifisia","Glifada","Elliniko",
+  "Alimos Riviera","Vouliagmeni","Piraeus","Likavittos",
+  "Culture","Outside Athens"
+];
+
+var activeFilter = 'all';
+
+function starHTML() {
+  return '<svg class="star-svg" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M6 1l1.24 2.52 2.76.4-2 1.95.47 2.76L6 7.41l-2.47 1.22.47-2.76-2-1.95 2.76-.4z" fill="#B8933A"/></svg>';
+}
+
+function buildCard(v) {
+  var ratingHtml = v.rating ? '<span class="card-rating">' + starHTML() + ' ' + v.rating + '</span>' : '';
+  var noteHtml = v.note ? '<div class="card-note">' + v.note + '</div>' : '';
+  return '<div class="card" data-type="' + v.type + '" data-name="' + v.name.toLowerCase().replace(/'/g,"") + '" data-area="' + v.area.toLowerCase() + '" data-vibe="' + v.vibe.toLowerCase() + '">' +
+    '<div class="card-accent accent-' + v.type + '"></div>' +
+    '<div class="card-top">' +
+      '<div class="card-name">' + v.name + '</div>' +
+      '<span class="type-badge badge-' + v.type + '">' + v.type + '</span>' +
+    '</div>' +
+    '<div class="card-vibe">' + v.vibe + '</div>' +
+    '<div class="card-footer">' +
+      '<span class="card-area">' + v.area + '</span>' +
+      ratingHtml +
+    '</div>' +
+    noteHtml +
+  '</div>';
+}
+
+function getOrderedAreas() {
+  var seen = {};
+  var areas = [];
+  for (var i = 0; i < VENUES.length; i++) {
+    if (!seen[VENUES[i].area]) { seen[VENUES[i].area] = true; areas.push(VENUES[i].area); }
+  }
+  areas.sort(function(a, b) {
+    var ia = AREA_ORDER.indexOf(a), ib = AREA_ORDER.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
+  return areas;
+}
+
+function buildDOM() {
+  var areas = getOrderedAreas();
+  var html = '';
+  for (var i = 0; i < areas.length; i++) {
+    var area = areas[i];
+    var areaVenues = VENUES.filter(function(v) { return v.area === area; });
+    var safeId = 'area-' + area.replace(/[^a-z0-9]/gi, '_');
+    var cardsHtml = '';
+    for (var j = 0; j < areaVenues.length; j++) cardsHtml += buildCard(areaVenues[j]);
+    html += '<div class="neighbourhood" id="' + safeId + '">' +
+      '<div class="hood-header">' +
+        '<span class="hood-name">' + area + '</span>' +
+        '<span class="hood-count" data-area="' + area + '"></span>' +
+      '</div>' +
+      '<div class="cards">' + cardsHtml + '</div>' +
+    '</div>';
+  }
+  document.getElementById('main-content').innerHTML = html;
+
+  var withRating = VENUES.filter(function(v) { return v.rating; });
+  withRating.sort(function(a, b) { return b.rating - a.rating; });
+  var nonCultureAreas = getOrderedAreas().filter(function(a) { return a !== 'Outside Athens' && a !== 'Culture'; });
+
+  document.getElementById('total-count').textContent = VENUES.length;
+  document.getElementById('area-count').textContent = nonCultureAreas.length;
+  document.getElementById('top-name').textContent = withRating.length ? withRating[0].name : '-';
+}
+
+function applyFilters() {
+  var q = document.getElementById('search').value.toLowerCase().trim();
+  var visible = 0;
+  var cards = document.querySelectorAll('#main-content .card');
+
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var typeMatch = activeFilter === 'all' || card.getAttribute('data-type') === activeFilter;
+    var searchMatch = !q ||
+      (card.getAttribute('data-name') || '').indexOf(q) !== -1 ||
+      (card.getAttribute('data-area') || '').indexOf(q) !== -1 ||
+      (card.getAttribute('data-vibe') || '').indexOf(q) !== -1;
+    if (typeMatch && searchMatch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  }
+
+  var hoods = document.querySelectorAll('.neighbourhood');
+  for (var j = 0; j < hoods.length; j++) {
+    var hood = hoods[j];
+    var cnt = hood.querySelectorAll('.card:not(.hidden)').length;
+    hood.classList[cnt === 0 ? 'add' : 'remove']('empty');
+    var countEl = hood.querySelector('.hood-count');
+    if (countEl) countEl.textContent = cnt + (cnt === 1 ? ' venue' : ' venues');
+  }
+
+  document.getElementById('empty-state').style.display = visible === 0 ? 'block' : 'none';
+  var rb = document.getElementById('result-bar');
+  rb.textContent = (activeFilter !== 'all' || q) ? ('Showing ' + visible + ' venue' + (visible !== 1 ? 's' : '')) : '';
+}
+
+// Attach filter pill clicks via event delegation
+document.getElementById('filters').addEventListener('click', function(e) {
+  var btn = e.target;
+  while (btn && btn !== this) {
+    if (btn.classList.contains('pill')) {
+      var f = btn.getAttribute('data-filter');
+      if (f) {
+        activeFilter = f;
+        var pills = this.querySelectorAll('.pill');
+        for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+        btn.classList.add('active');
+        applyFilters();
+      }
+      return;
+    }
+    btn = btn.parentElement;
+  }
+});
+
+// Attach search
+document.getElementById('search').addEventListener('input', applyFilters);
+
+// Init
+buildDOM();
+applyFilters();
+</script>
+</body>
+</html>
